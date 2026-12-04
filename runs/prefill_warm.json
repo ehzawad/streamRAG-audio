@@ -1,0 +1,15 @@
+{
+  "verdict": "NO KV prefix reuse for Qwen3.5-9B on this llama.cpp build -> no prefill-warming lever",
+  "n": 9,
+  "repeat_identical_prompt": {
+    "median_cache_n_cached_tokens": 23,
+    "median_prompt_n_evaluated_tokens": 1018,
+    "reuse_fraction": 0.022
+  },
+  "wall_clock_ttft_ms": {
+    "median_cold": 1101.0,
+    "median_repeat": 424.8,
+    "note": "Any cold-vs-repeat TTFT gap is a GPU-scheduling / first-after-idle artifact: the repeat still evaluates ~all prompt tokens (prompt_n above), i.e. the prefill compute is unchanged. It is NOT cache reuse and NOT a deployable speedup."
+  },
+  "why": "Qwen3.5-9B is hybrid/recurrent (GatedDeltaNet); its per-sequence recurrent state cannot be partially reused, so llama.cpp cannot reuse the KV prefix across requests. Corrected after codex-council round 3 caught the original over-attributed claim."
+}
